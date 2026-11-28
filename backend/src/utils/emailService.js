@@ -15,7 +15,9 @@ function createGmailTransporter() {
 
 export async function sendEmail({ to, subject, html, replyTo }) {
   const fromAddress =
-    process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER?.trim();
+  process.env.RESEND_FROM_EMAIL?.trim() ||
+  process.env.EMAIL_FROM?.trim() ||
+  process.env.EMAIL_USER?.trim();
 
   const canUseResend =
     Boolean(process.env.RESEND_API_KEY) &&
