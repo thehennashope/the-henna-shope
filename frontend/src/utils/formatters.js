@@ -1,4 +1,4 @@
-export const SIZE_UNITS = ['Inch','cm','meter', 'g', 'Small', 'Medium', 'Large', 'ml', 'mm', 'pcs','Litre','Kilo','Box',"Bundle"];
+export const SIZE_UNITS = ['Inch','cm','meter', 'g', 'Small', 'Medium', 'Large', 'ml', 'mm', 'pcs','Litre','Kilo','Box',"Bundle",'pairs'];
 
 export const money = (n) => `₹${Number(n || 0).toLocaleString('en-IN')}`;
 

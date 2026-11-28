@@ -6,11 +6,31 @@ const sizeSchema = new mongoose.Schema({
     required: true,
     min: 0.01
   },
-  unit: {
-    type: String,
-    required: true,
-    enum: ['inch', 'g', 'S', 'M', 'L', 'ml', 'mm', 'pcs']
-  },
+unit: {
+  type: String,
+  required: true,
+  enum: [
+    'Inch',
+    'cm',
+    'meter',
+    'g',
+    'Small',
+    'Medium',
+    'Large',
+    'ml',
+    'mm',
+    'pcs',
+    'Litre',
+    'Kilo',
+    'Box',
+    'Bundle',
+    'pairs',
+    'inch',
+    'S',
+    'M',
+    'L'
+  ]
+},
   price: {
     type: Number,
     required: true,

@@ -210,7 +210,7 @@ export default function Home() {
           </Reveal>
           <div className="mehndi-gallery-side">
             <Reveal variant="zoom-soft" delay={120}>
-              <img src="/images/mehndi2.jpeg" alt="Mehndi design 2" loading="lazy" decoding="async" />
+              <img src="/images/mehndi4.jpeg" alt="Mehndi design 2" loading="lazy" decoding="async" />
             </Reveal>
             <Reveal variant="zoom-soft" delay={240}>
               <img src="/images/mehndi3.jpeg" alt="Mehndi design 3" loading="lazy" decoding="async" />

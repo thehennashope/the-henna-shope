@@ -1,7 +1,26 @@
 import Product from '../models/Product.js';
 
-const ALLOWED_SIZE_UNITS = ['inch', 'g', 'S', 'M', 'L', 'ml', 'mm', 'pcs'];
-
+const ALLOWED_SIZE_UNITS = [
+  'Inch',
+  'cm',
+  'meter',
+  'g',
+  'Small',
+  'Medium',
+  'Large',
+  'ml',
+  'mm',
+  'pcs',
+  'Litre',
+  'Kilo',
+  'Box',
+  'Bundle',
+  'pairs',
+  'inch',
+  'S',
+  'M',
+  'L'
+];
 // Validate and normalize each size. Every size must have its own price.
 function prepareSizes(sizes) {
   if (!Array.isArray(sizes) || sizes.length === 0) {
