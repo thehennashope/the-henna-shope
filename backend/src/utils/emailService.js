@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 function createGmailTransporter() {
   const user = process.env.EMAIL_USER?.trim();
   const pass = process.env.EMAIL_PASS?.trim();
+
   if (!user || !pass) return null;
 
   return nodemailer.createTransport({
@@ -12,9 +13,10 @@ function createGmailTransporter() {
   });
 }
 
-export async function sendEmail({ to, subject, html }) {
+export async function sendEmail({ to, subject, html, replyTo }) {
   const fromAddress =
     process.env.EMAIL_FROM?.trim() || process.env.EMAIL_USER?.trim();
+
   const canUseResend =
     Boolean(process.env.RESEND_API_KEY) &&
     Boolean(fromAddress) &&
@@ -22,16 +24,19 @@ export async function sendEmail({ to, subject, html }) {
 
   if (canUseResend) {
     const resend = new Resend(process.env.RESEND_API_KEY);
+
     const { data, error } = await resend.emails.send({
       from: fromAddress,
       to,
       subject,
       html,
+      ...(replyTo ? { replyTo } : {}),
     });
 
     if (!error) {
       return { provider: 'resend', id: data?.id };
     }
+
     console.warn(
       'Resend email failed, trying Nodemailer fallback:',
       error.message
@@ -39,9 +44,10 @@ export async function sendEmail({ to, subject, html }) {
   }
 
   const transporter = createGmailTransporter();
+
   if (!transporter) {
     throw new Error(
-      'Email service is not configured. Set EMAIL_USER and EMAIL_PASS in backend/.env.'
+      'Email service is not configured. Check EMAIL_USER and EMAIL_PASS.'
     );
   }
 
@@ -50,6 +56,7 @@ export async function sendEmail({ to, subject, html }) {
     to,
     subject,
     html,
+    ...(replyTo ? { replyTo } : {}),
   });
 
   return { provider: 'gmail', id: info.messageId };

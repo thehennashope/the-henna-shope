@@ -22,7 +22,7 @@ import userAuthRoutes from './routes/userAuth.js';
 import usersRoutes from './routes/users.js';
 import productRoutes from './routes/products.js';
 import categoryRoutes from './routes/categories.js';
-
+import contactRoutes from './routes/contact.js';
 import {
   notFound,
   errorHandler
@@ -68,7 +68,7 @@ app.use('/api/users/auth', userAuthRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
-
+app.use('/api/contact', contactRoutes);
 // Error handling - MUST remain at the bottom
 app.use(notFound);
 app.use(errorHandler);

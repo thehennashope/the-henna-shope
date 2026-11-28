@@ -148,7 +148,7 @@ export default function Story() {
           >
             <Reveal variant="image-curtain" className="founder-story-photo-main">
               <img
-                src="/images/henna1.jpeg"
+                src="/images/story2.jpeg"
                 alt="Beautiful detailed henna artwork"
                 loading="lazy"
                 decoding="async"
@@ -195,7 +195,7 @@ export default function Story() {
               </div>
               <div className="founder-story-more-grid">
                 {[
-                  { image: '/images/story2.jpeg', caption: 'The art of henna' },
+                  { image: '/images/story5.jpeg', caption: 'The art of henna' },
                   { image: '/images/story1.jpeg', caption: 'Beautiful details' },
                 ].map((photo, index) => (
                   <figure key={index}>

@@ -43,9 +43,9 @@ export default function Home() {
   };
 
   const categoryImages = [
-    '/images/cat1.jpeg',
-    'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1400&q=85',
-    '/images/cat2.jpeg',
+    '/images/cat3.jpeg',
+    '/images/cat4.jpeg',
+    '/images/cat5.jpeg',
   ];
 
   return (
@@ -73,13 +73,10 @@ export default function Home() {
 
           <div className="hero-actions">
             <Link to="/products" className="button dark explore-btn">
-              Explore the collection
+              Explore
               <ArrowRight size={17} />
             </Link>
-            <Link to="/story" className="text-link">
-              Our story
-              <ArrowRight size={15} />
-            </Link>
+            
           </div>
 
           <div className="hero-proof">
@@ -213,10 +210,10 @@ export default function Home() {
           </Reveal>
           <div className="mehndi-gallery-side">
             <Reveal variant="zoom-soft" delay={120}>
-              <img src="/images/henna2.jpeg" alt="Mehndi design 2" loading="lazy" decoding="async" />
+              <img src="/images/mehndi2.jpeg" alt="Mehndi design 2" loading="lazy" decoding="async" />
             </Reveal>
             <Reveal variant="zoom-soft" delay={240}>
-              <img src="/images/henna3.jpeg" alt="Mehndi design 3" loading="lazy" decoding="async" />
+              <img src="/images/mehndi3.jpeg" alt="Mehndi design 3" loading="lazy" decoding="async" />
             </Reveal>
           </div>
         </div>
