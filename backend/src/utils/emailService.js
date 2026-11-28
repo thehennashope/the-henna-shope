@@ -14,18 +14,23 @@ function createGmailTransporter() {
 }
 
 export async function sendEmail({ to, subject, html, replyTo }) {
-  const fromAddress =
-  process.env.RESEND_FROM_EMAIL?.trim() ||
-  process.env.EMAIL_FROM?.trim() ||
-  process.env.EMAIL_USER?.trim();
+  const apiKey = process.env.RESEND_API_KEY?.trim();
 
+  const fromAddress =
+    process.env.RESEND_FROM_EMAIL?.trim() ||
+    process.env.EMAIL_FROM?.trim() ||
+    process.env.EMAIL_USER?.trim();
+
+  const isProduction = process.env.NODE_ENV === 'production';
+
+  // Use Resend when configured.
   const canUseResend =
-    Boolean(process.env.RESEND_API_KEY) &&
+    Boolean(apiKey) &&
     Boolean(fromAddress) &&
     !fromAddress.toLowerCase().endsWith('@gmail.com');
 
   if (canUseResend) {
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    const resend = new Resend(apiKey);
 
     const { data, error } = await resend.emails.send({
       from: fromAddress,
@@ -35,21 +40,32 @@ export async function sendEmail({ to, subject, html, replyTo }) {
       ...(replyTo ? { replyTo } : {}),
     });
 
-    if (!error) {
-      return { provider: 'resend', id: data?.id };
+    if (error) {
+      console.error('Resend email error:', error);
+      throw new Error(`Resend failed: ${error.message}`);
     }
 
-    console.warn(
-      'Resend email failed, trying Nodemailer fallback:',
-      error.message
+    console.log('Email sent successfully through Resend:', data?.id);
+
+    return {
+      provider: 'resend',
+      id: data?.id,
+    };
+  }
+
+  // Never attempt Gmail SMTP on Render/production.
+  if (isProduction) {
+    throw new Error(
+      'Resend is not configured correctly. Check RESEND_API_KEY and RESEND_FROM_EMAIL.'
     );
   }
 
+  // Gmail fallback is only for local development.
   const transporter = createGmailTransporter();
 
   if (!transporter) {
     throw new Error(
-      'Email service is not configured. Check EMAIL_USER and EMAIL_PASS.'
+      'Email service is not configured. Check your local email environment variables.'
     );
   }
 
@@ -61,5 +77,8 @@ export async function sendEmail({ to, subject, html, replyTo }) {
     ...(replyTo ? { replyTo } : {}),
   });
 
-  return { provider: 'gmail', id: info.messageId };
+  return {
+    provider: 'gmail',
+    id: info.messageId,
+  };
 }
