@@ -458,16 +458,7 @@ export default function AdminProductForm() {
           </div>
         </div>
 
-        <div className="form-group">
-          <label htmlFor="prod-desc">Short Description</label>
-          <textarea
-            id="prod-desc"
-            value={desc}
-            onChange={(e) => setDesc(e.target.value)}
-            placeholder="Describe ingredients, usage, and care..."
-            rows={4}
-          />
-        </div>
+      
 
         <div className="form-actions">
           <button className="button dark" type="submit" disabled={saving}>
