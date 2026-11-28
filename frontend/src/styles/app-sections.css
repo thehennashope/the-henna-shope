@@ -1727,12 +1727,13 @@ html, body {
   position: absolute;
   left: 16px;
   bottom: 16px;
-  background: rgba(255, 253, 247, 0.92);
-  color: #203c2d;
-  padding: 8px 14px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background: transparent;
+  color: #fffdf7;
+  padding: 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 13px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 .founder-photo-index {
   position: absolute;
@@ -2178,4 +2179,3 @@ html, body {
     grid-template-columns: 1fr;
   }
 }
-

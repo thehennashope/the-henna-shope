@@ -415,8 +415,8 @@ export default function Checkout() {
     setIsPlacingOrder(false);
 
     Swal.fire({
-      title: 'Opening WhatsApp!',
-      text: 'Please send the prefilled WhatsApp message to confirm your order.',
+      title: 'Order confirmed!',
+      text: 'Please check your whatsapp for your latest order.',
       icon: 'success',
       iconColor: '#294b38',
       background: '#fffdf7',
