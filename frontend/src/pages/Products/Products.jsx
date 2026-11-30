@@ -68,18 +68,20 @@ export default function Products() {
       </div>
 
       <div className="shop-toolbar">
-        <div className="filters" role="tablist" aria-label="Filter by category">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCategory(c)}
-              className={category === c ? 'filter active' : 'filter'}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+       <div className="shop-category-scroll">
+  <div className="filters" role="tablist" aria-label="Filter by category">
+    {categories.map((c) => (
+      <button
+        key={c}
+        type="button"
+        onClick={() => setCategory(c)}
+        className={category === c ? 'filter active' : 'filter'}
+      >
+        {c}
+      </button>
+    ))}
+  </div>
+</div>
 
         <SearchBar
           value={query}
