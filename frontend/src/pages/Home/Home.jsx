@@ -43,9 +43,9 @@ export default function Home() {
   };
 
   const categoryImages = [
-    '/images/cat3.jpeg',
-    '/images/cat4.jpeg',
-    '/images/cat5.jpeg',
+    '/images/cat8.jpeg',
+    '/images/cat6.jpeg',
+    '/images/cat7.jpeg',
   ];
 
   return (
@@ -161,7 +161,7 @@ export default function Home() {
                 >
                   <span className="home-category-kicker">{item}</span>
                   <span className="home-category-title">
-                    Explore <span aria-hidden="true" />
+                     <span aria-hidden="true" />
                   </span>
                 </button>
               ))}
