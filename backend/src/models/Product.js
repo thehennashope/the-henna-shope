@@ -28,7 +28,8 @@ unit: {
     'inch',
     'S',
     'M',
-    'L'
+    'L',
+    'roll'
   ]
 },
   price: {

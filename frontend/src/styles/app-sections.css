@@ -2220,3 +2220,40 @@ html, body {
     white-space: nowrap;
   }
 }
+/* Shop All Category Buttons */
+.shop-category-scroll .filters .filter {
+  background: #fffdf7;
+  color: #294b38;
+  border: 1px solid #294b38;
+  border-radius: 25px;
+  padding: 9px 16px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Selected Category */
+.shop-category-scroll .filters .filter.active {
+  background: #294b38;
+  color: #fffdf7;
+  border-color: #294b38;
+}
+.category-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .category-scroll-hint {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px 0;
+    color: #294b38;
+    font-size: 11px;
+  }
+
+  .category-scroll-hint span {
+    font-size: 17px;
+  }
+}

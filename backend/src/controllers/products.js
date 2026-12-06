@@ -19,7 +19,8 @@ const ALLOWED_SIZE_UNITS = [
   'inch',
   'S',
   'M',
-  'L'
+  'L',
+  'roll'
 ];
 // Validate and normalize each size. Every size must have its own price.
 function prepareSizes(sizes) {

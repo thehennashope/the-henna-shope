@@ -3,6 +3,17 @@ import React from 'react';
 export default function Pagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
 
+  // Display a maximum of 3 page numbers
+  const startPage = Math.max(
+    1,
+    Math.min(currentPage - 1, totalPages - 2)
+  );
+
+  const visiblePages = Array.from(
+    { length: Math.min(3, totalPages) },
+    (_, index) => startPage + index
+  );
+
   return (
     <nav className="shop-pagination" aria-label="Pagination">
       <button
@@ -14,7 +25,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
         Previous
       </button>
 
-      {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+      {visiblePages.map((pageNumber) => (
         <button
           key={pageNumber}
           type="button"
